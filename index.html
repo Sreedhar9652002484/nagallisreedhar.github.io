@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Nagalli Sreedhar — .NET Full Stack Developer</title>
+<meta name="description" content="Nagalli Sreedhar — .NET Full Stack Developer specializing in ASP.NET Core, Angular, Microservices, and Clean Architecture. Based in Hyderabad, India."/>
+<meta name="keywords" content="Nagalli Sreedhar, .NET Developer, ASP.NET Core, Angular, Microservices, Full Stack Developer, Hyderabad, C#, React"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --ink:#0a0a0f;
+  --ink2:#1c1c2e;
+  --paper:#f8f7f3;
+  --paper2:#f0efe9;
+  --accent:#1A56A0;
+  --accent2:#0d3d7a;
+  --gold:#c9973a;
+  --muted:#6b6b80;
+  --border:#ddddd8;
+  --white:#ffffff;
+  --radius:12px;
+  --radius-lg:20px;
+  --font-display:'Syne',sans-serif;
+  --font-body:'DM Sans',sans-serif;
+  --shadow:0 2px 24px rgba(10,10,15,.08);
+  --shadow-lg:0 8px 48px rgba(10,10,15,.14);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:var(--font-body);background:var(--paper);color:var(--ink);line-height:1.7;overflow-x:hidden}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--paper)}
+::-webkit-scrollbar-thumb{background:var(--accent);border-radius:2px}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:0 clamp(1.5rem,5vw,4rem);height:64px;display:flex;align-items:center;justify-content:space-between;background:rgba(248,247,243,.92);backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .3s}
+nav.scrolled{border-bottom-color:var(--border)}
+.nav-logo{font-family:var(--font-display);font-weight:800;font-size:1.1rem;color:var(--ink);text-decoration:none;letter-spacing:-.02em}
+.nav-logo span{color:var(--accent)}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{font-size:.875rem;font-weight:500;color:var(--muted);text-decoration:none;letter-spacing:.01em;transition:color .2s;position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:-3px;left:0;width:0;height:2px;background:var(--accent);transition:width .25s}
+.nav-links a:hover{color:var(--ink)}
+.nav-links a:hover::after{width:100%}
+.nav-cta{background:var(--accent);color:#fff;padding:.45rem 1.2rem;border-radius:99px;font-size:.875rem;font-weight:500;text-decoration:none;transition:background .2s,transform .15s}
+.nav-cta:hover{background:var(--accent2);transform:translateY(-1px)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px}
+.hamburger span{width:22px;height:2px;background:var(--ink);border-radius:1px;transition:all .3s}
+.mobile-menu{display:none;position:fixed;top:64px;left:0;right:0;background:var(--paper);border-bottom:1px solid var(--border);padding:1.5rem 2rem;flex-direction:column;gap:1.2rem;z-index:99}
+.mobile-menu.open{display:flex}
+.mobile-menu a{font-size:1rem;font-weight:500;color:var(--ink);text-decoration:none}
+
+/* ── HERO ── */
+.hero{min-height:100vh;display:grid;place-items:center;padding:80px clamp(1.5rem,8vw,6rem) 4rem;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;pointer-events:none}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:60px 60px;opacity:.35}
+.hero-blob{position:absolute;width:600px;height:600px;right:-100px;top:-100px;background:radial-gradient(ellipse,rgba(26,86,160,.08) 0%,transparent 70%);border-radius:50%}
+.hero-blob2{position:absolute;width:400px;height:400px;left:-80px;bottom:0;background:radial-gradient(ellipse,rgba(201,151,58,.06) 0%,transparent 70%);border-radius:50%}
+.hero-inner{position:relative;max-width:860px;width:100%}
+.hero-badge{display:inline-flex;align-items:center;gap:.5rem;background:rgba(26,86,160,.08);border:1px solid rgba(26,86,160,.2);color:var(--accent);padding:.35rem 1rem;border-radius:99px;font-size:.8rem;font-weight:500;letter-spacing:.04em;margin-bottom:1.8rem;animation:fadeUp .6s ease both}
+.hero-badge::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--accent);animation:pulse 1.8s ease infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.8)}}
+.hero h1{font-family:var(--font-display);font-weight:800;font-size:clamp(2.8rem,7vw,5.5rem);line-height:1.0;letter-spacing:-.04em;color:var(--ink);margin-bottom:1rem;animation:fadeUp .6s .1s ease both}
+.hero h1 em{font-style:normal;color:var(--accent);position:relative;display:inline-block}
+.hero h1 em::after{content:'';position:absolute;bottom:4px;left:0;right:0;height:4px;background:var(--gold);border-radius:2px;opacity:.6}
+.hero-sub{font-size:clamp(1rem,2vw,1.2rem);color:var(--muted);font-weight:300;max-width:560px;margin-bottom:2.5rem;animation:fadeUp .6s .2s ease both}
+.hero-chips{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:2.8rem;animation:fadeUp .6s .3s ease both}
+.chip{font-size:.78rem;font-weight:500;padding:.3rem .85rem;border-radius:99px;background:var(--paper2);border:1px solid var(--border);color:var(--ink2)}
+.chip.accent{background:rgba(26,86,160,.08);border-color:rgba(26,86,160,.25);color:var(--accent)}
+.hero-actions{display:flex;flex-wrap:wrap;gap:1rem;animation:fadeUp .6s .4s ease both}
+.btn-primary{display:inline-flex;align-items:center;gap:.5rem;background:var(--accent);color:#fff;padding:.8rem 1.8rem;border-radius:99px;font-size:.95rem;font-weight:500;text-decoration:none;transition:background .2s,transform .15s,box-shadow .2s}
+.btn-primary:hover{background:var(--accent2);transform:translateY(-2px);box-shadow:0 8px 24px rgba(26,86,160,.3)}
+.btn-secondary{display:inline-flex;align-items:center;gap:.5rem;background:transparent;color:var(--ink);padding:.8rem 1.8rem;border-radius:99px;font-size:.95rem;font-weight:500;text-decoration:none;border:1px solid var(--border);transition:border-color .2s,transform .15s}
+.btn-secondary:hover{border-color:var(--ink);transform:translateY(-2px)}
+.hero-stats{display:flex;flex-wrap:wrap;gap:2.5rem;margin-top:4rem;padding-top:2.5rem;border-top:1px solid var(--border);animation:fadeUp .6s .5s ease both}
+.stat-num{font-family:var(--font-display);font-size:2rem;font-weight:800;color:var(--accent);line-height:1}
+.stat-label{font-size:.8rem;color:var(--muted);margin-top:.2rem;font-weight:400}
+
+/* ── SECTIONS ── */
+section{padding:6rem clamp(1.5rem,8vw,6rem)}
+section:nth-child(even){background:var(--paper2)}
+.section-tag{font-size:.75rem;font-weight:600;letter-spacing:.12em;color:var(--accent);text-transform:uppercase;margin-bottom:.8rem}
+.section-title{font-family:var(--font-display);font-size:clamp(1.8rem,4vw,2.8rem);font-weight:800;letter-spacing:-.03em;color:var(--ink);margin-bottom:1rem;line-height:1.15}
+.section-desc{font-size:1rem;color:var(--muted);max-width:540px;font-weight:300}
+.section-header{margin-bottom:3.5rem}
+
+/* ── ABOUT ── */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+.about-text p{color:var(--muted);font-weight:300;line-height:1.8;margin-bottom:1rem;font-size:1rem}
+.about-text p strong{color:var(--ink);font-weight:500}
+.about-card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius-lg);padding:2rem;box-shadow:var(--shadow)}
+.about-card-title{font-family:var(--font-display);font-size:1rem;font-weight:700;color:var(--ink);margin-bottom:1.2rem}
+.about-list{list-style:none;display:flex;flex-direction:column;gap:.7rem}
+.about-list li{display:flex;align-items:flex-start;gap:.7rem;font-size:.9rem;color:var(--muted)}
+.about-list li::before{content:'→';color:var(--accent);font-weight:600;flex-shrink:0;margin-top:.05rem}
+
+/* ── SKILLS ── */
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem}
+.skill-card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.6rem;transition:transform .2s,box-shadow .2s;position:relative;overflow:hidden}
+.skill-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--accent);opacity:0;transition:opacity .2s}
+.skill-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.skill-card:hover::before{opacity:1}
+.skill-icon{width:40px;height:40px;border-radius:10px;background:rgba(26,86,160,.08);display:grid;place-items:center;margin-bottom:1rem;font-size:1.2rem}
+.skill-card h3{font-family:var(--font-display);font-size:1rem;font-weight:700;color:var(--ink);margin-bottom:.8rem}
+.skill-tags{display:flex;flex-wrap:wrap;gap:.4rem}
+.skill-tag{font-size:.73rem;font-weight:500;padding:.22rem .65rem;border-radius:99px;background:var(--paper2);border:1px solid var(--border);color:var(--ink2)}
+
+/* ── EXPERIENCE ── */
+.timeline{position:relative;padding-left:1.5rem}
+.timeline::before{content:'';position:absolute;left:0;top:8px;bottom:8px;width:2px;background:linear-gradient(to bottom,var(--accent),var(--border))}
+.exp-item{position:relative;padding-left:2rem;margin-bottom:3rem}
+.exp-item::before{content:'';position:absolute;left:-2.4rem;top:6px;width:12px;height:12px;border-radius:50%;background:var(--accent);border:3px solid var(--paper);box-shadow:0 0 0 2px var(--accent)}
+.exp-item:last-child{margin-bottom:0}
+.exp-card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.8rem;transition:box-shadow .2s}
+.exp-card:hover{box-shadow:var(--shadow-lg)}
+.exp-header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:.5rem;margin-bottom:.5rem}
+.exp-role{font-family:var(--font-display);font-size:1.1rem;font-weight:700;color:var(--ink)}
+.exp-period{font-size:.8rem;color:var(--muted);background:var(--paper2);padding:.25rem .75rem;border-radius:99px;border:1px solid var(--border);white-space:nowrap}
+.exp-company{font-size:.9rem;font-weight:500;color:var(--accent);margin-bottom:1rem}
+.exp-bullets{list-style:none;display:flex;flex-direction:column;gap:.5rem}
+.exp-bullets li{font-size:.9rem;color:var(--muted);padding-left:1.2rem;position:relative;line-height:1.6}
+.exp-bullets li::before{content:'▸';position:absolute;left:0;color:var(--accent);font-size:.75rem;top:.15rem}
+
+/* ── PROJECT ── */
+.project-hero{background:var(--white);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-lg)}
+.project-banner{background:linear-gradient(135deg,var(--accent) 0%,var(--accent2) 100%);padding:3rem;color:#fff;position:relative;overflow:hidden}
+.project-banner::before{content:'SwiftBite';position:absolute;right:-1rem;top:-1.5rem;font-family:var(--font-display);font-size:8rem;font-weight:800;opacity:.07;letter-spacing:-.05em;line-height:1;pointer-events:none}
+.project-banner h2{font-family:var(--font-display);font-size:clamp(1.8rem,4vw,2.4rem);font-weight:800;margin-bottom:.5rem;letter-spacing:-.03em}
+.project-banner p{opacity:.85;font-weight:300;font-size:1rem;max-width:500px}
+.project-status-row{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.5rem}
+.status-pill{font-size:.75rem;font-weight:600;padding:.3rem .85rem;border-radius:99px;letter-spacing:.03em}
+.status-done{background:rgba(255,255,255,.2);color:#fff;border:1px solid rgba(255,255,255,.3)}
+.status-wip{background:rgba(201,151,58,.3);color:#ffd97a;border:1px solid rgba(201,151,58,.4)}
+.project-body{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.project-section{padding:2rem}
+.project-section:first-child{border-right:1px solid var(--border)}
+.project-section h3{font-family:var(--font-display);font-size:1rem;font-weight:700;color:var(--ink);margin-bottom:1rem}
+.arch-layers{display:flex;flex-direction:column;gap:.5rem}
+.arch-layer{display:flex;align-items:center;gap:.75rem;padding:.6rem .9rem;border-radius:8px;background:var(--paper2);border:1px solid var(--border);font-size:.85rem;color:var(--ink2)}
+.arch-layer .dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.dot-blue{background:var(--accent)}
+.dot-green{background:#27a05a}
+.dot-amber{background:var(--gold)}
+.dot-purple{background:#7c4dbb}
+.dot-gray{background:#aaa}
+.tech-grid{display:flex;flex-wrap:wrap;gap:.4rem}
+
+/* ── CONTACT ── */
+.contact-wrap{display:grid;grid-template-columns:1fr 1.4fr;gap:4rem;align-items:start}
+.contact-info h3{font-family:var(--font-display);font-size:1.5rem;font-weight:800;color:var(--ink);margin-bottom:.5rem;letter-spacing:-.02em}
+.contact-info p{color:var(--muted);font-weight:300;margin-bottom:2rem;line-height:1.7}
+.contact-links{display:flex;flex-direction:column;gap:.8rem}
+.contact-link{display:flex;align-items:center;gap:.75rem;text-decoration:none;color:var(--ink);font-size:.9rem;font-weight:500;padding:.75rem 1rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--white);transition:border-color .2s,transform .15s}
+.contact-link:hover{border-color:var(--accent);transform:translateX(4px)}
+.contact-link-icon{width:36px;height:36px;border-radius:8px;background:rgba(26,86,160,.08);display:grid;place-items:center;flex-shrink:0;font-size:1rem}
+.contact-link span{color:var(--muted);font-size:.8rem;font-weight:400;display:block;margin-top:.1rem}
+
+/* ── FORM ── */
+.contact-form{background:var(--white);border:1px solid var(--border);border-radius:var(--radius-lg);padding:2.5rem;box-shadow:var(--shadow)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.form-group{margin-bottom:1.2rem}
+.form-group label{display:block;font-size:.82rem;font-weight:500;color:var(--ink2);margin-bottom:.45rem;letter-spacing:.01em}
+.form-group input,.form-group textarea,.form-group select{width:100%;padding:.75rem 1rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--paper2);color:var(--ink);font-family:var(--font-body);font-size:.9rem;outline:none;transition:border-color .2s,box-shadow .2s;resize:none}
+.form-group input:focus,.form-group textarea:focus,.form-group select:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(26,86,160,.1)}
+.form-group textarea{height:120px}
+.form-submit{width:100%;padding:.9rem;background:var(--accent);color:#fff;border:none;border-radius:99px;font-family:var(--font-body);font-size:.95rem;font-weight:500;cursor:pointer;transition:background .2s,transform .15s}
+.form-submit:hover{background:var(--accent2);transform:translateY(-1px)}
+.form-note{font-size:.78rem;color:var(--muted);margin-top:.8rem;text-align:center}
+.form-success{display:none;text-align:center;padding:2rem;background:rgba(39,160,90,.06);border:1px solid rgba(39,160,90,.2);border-radius:var(--radius);color:#1a7a3a;font-size:.95rem}
+
+/* ── FOOTER ── */
+footer{background:var(--ink);color:rgba(255,255,255,.5);padding:2.5rem clamp(1.5rem,8vw,6rem);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem}
+.footer-logo{font-family:var(--font-display);font-weight:800;color:#fff;font-size:1rem}
+.footer-logo span{color:var(--gold)}
+footer p{font-size:.82rem}
+.footer-links{display:flex;gap:1.5rem}
+.footer-links a{font-size:.82rem;color:rgba(255,255,255,.5);text-decoration:none;transition:color .2s}
+.footer-links a:hover{color:#fff}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+.reveal.visible{opacity:1;transform:none}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  .about-grid{grid-template-columns:1fr}
+  .project-body{grid-template-columns:1fr}
+  .project-section:first-child{border-right:none;border-bottom:1px solid var(--border)}
+  .contact-wrap{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+  .nav-links{display:none}
+  .hamburger{display:flex}
+  .form-row{grid-template-columns:1fr}
+  .hero-stats{gap:1.5rem}
+  .stat-num{font-size:1.6rem}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a class="nav-logo" href="#home">NS<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#project">Project</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a class="nav-cta" href="#contact">Hire Me</a>
+  <div class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" onclick="closeMenu()">About</a>
+  <a href="#skills" onclick="closeMenu()">Skills</a>
+  <a href="#experience" onclick="closeMenu()">Experience</a>
+  <a href="#project" onclick="closeMenu()">Project</a>
+  <a href="#contact" onclick="closeMenu()">Contact</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg">
+    <div class="hero-grid"></div>
+    <div class="hero-blob"></div>
+    <div class="hero-blob2"></div>
+  </div>
+  <div class="hero-inner">
+    <div class="hero-badge">Available for new opportunities</div>
+    <h1>Building scalable<br/><em>enterprise systems</em><br/>with .NET & Angular</h1>
+    <p class="hero-sub">Full Stack Developer from Hyderabad — crafting production-grade web applications with clean architecture, microservices, and modern cloud practices.</p>
+    <div class="hero-chips">
+      <span class="chip accent">C# / ASP.NET Core</span>
+      <span class="chip accent">Angular</span>
+      <span class="chip accent">Microservices</span>
+      <span class="chip">React.js</span>
+      <span class="chip">Entity Framework Core</span>
+      <span class="chip">SQL Server</span>
+      <span class="chip">Docker</span>
+      <span class="chip">Azure DevOps</span>
+    </div>
+    <div class="hero-actions">
+      <a class="btn-primary" href="#project">View SwiftBite Project ↗</a>
+      <a class="btn-secondary" href="#contact">Get in Touch</a>
+      <a class="btn-secondary" href="NagalliSreedhar_Resume.pdf" download>Download CV ↓</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-num">3+</div><div class="stat-label">Years Experience</div></div>
+      <div><div class="stat-num">6</div><div class="stat-label">Microservices Built</div></div>
+      <div><div class="stat-num">11</div><div class="stat-label">Architecture Layers</div></div>
+      <div><div class="stat-num">30+</div><div class="stat-label">GitHub Commits</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-header reveal">
+    <div class="section-tag">About Me</div>
+    <h2 class="section-title">Engineer who thinks<br/>in systems</h2>
+  </div>
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p>I'm <strong>Nagalli Sreedhar</strong>, a .NET Full Stack Developer based in Hyderabad with 3+ years of experience building enterprise-grade web applications across healthcare and fintech domains.</p>
+      <p>My approach to software is simple: write code that scales, that you can maintain a year later, and that solves real problems. I apply <strong>Clean Architecture</strong> principles religiously — separating Domain, Application, Infrastructure, and API layers so each piece can evolve independently.</p>
+      <p>Beyond my day job, I'm building <strong>SwiftBite</strong> — a full-scale food delivery platform inspired by Swiggy and Zomato, complete with 6 microservices, centralized JWT authentication, event-driven messaging via Kafka, and real-time tracking via SignalR. It's my proof that I can architect production systems from scratch.</p>
+      <p>I post regularly on LinkedIn about my build journey — system design, architecture decisions, and lessons learned. Currently learning <strong>Azure DevOps</strong> and <strong>Kubernetes</strong> for cloud deployment.</p>
+    </div>
+    <div class="about-card reveal">
+      <div class="about-card-title">Quick Facts</div>
+      <ul class="about-list">
+        <li>Software Engineer at Access Meditech Pvt. Ltd.</li>
+        <li>B.Tech in Computer Science, Dr. MGR University</li>
+        <li>Specialized in healthcare & enterprise software</li>
+        <li>Clean Architecture & Microservices advocate</li>
+        <li>Active on LinkedIn — 500+ followers</li>
+        <li>Building SwiftBite in public on GitHub</li>
+        <li>Target: Senior .NET / Full Stack role at 15 LPA+</li>
+        <li>Open to hybrid and remote opportunities</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-header reveal">
+    <div class="section-tag">Technical Skills</div>
+    <h2 class="section-title">The full stack,<br/>done properly</h2>
+    <p class="section-desc">Everything I've worked with professionally and in production — no filler skills.</p>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-card reveal">
+      <div class="skill-icon">⚙</div>
+      <h3>Backend Development</h3>
+      <div class="skill-tags">
+        <span class="skill-tag">C#</span>
+        <span class="skill-tag">ASP.NET Core</span>
+        <span class="skill-tag">ASP.NET MVC</span>
+        <span class="skill-tag">Web API</span>
+        <span class="skill-tag">Entity Framework Core</span>
+        <span class="skill-tag">REST APIs</span>
+        <span class="skill-tag">JWT Auth</span>
+        <span class="skill-tag">OAuth 2.0</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-icon">🖥</div>
+      <h3>Frontend Development</h3>
+      <div class="skill-tags">
+        <span class="skill-tag">Angular</span>
+        <span class="skill-tag">React.js</span>
+        <span class="skill-tag">TypeScript</span>
+        <span class="skill-tag">JavaScript</span>
+        <span class="skill-tag">HTML5</span>
+        <span class="skill-tag">CSS3</span>
+        <span class="skill-tag">Bootstrap</span>
+        <span class="skill-tag">Route Guards</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-icon">🗄</div>
+      <h3>Database & Cache</h3>
+      <div class="skill-tags">
+        <span class="skill-tag">SQL Server</span>
+        <span class="skill-tag">MySQL</span>
+        <span class="skill-tag">Redis</span>
+        <span class="skill-tag">EF Core Migrations</span>
+        <span class="skill-tag">Stored Procedures</span>
+        <span class="skill-tag">Query Optimization</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-icon">🏗</div>
+      <h3>Architecture & Design</h3>
+      <div class="skill-tags">
+        <span class="skill-tag">Microservices</span>
+        <span class="skill-tag">Clean Architecture</span>
+        <span class="skill-tag">CQRS</span>
+        <span class="skill-tag">Repository Pattern</span>
+        <span class="skill-tag">Dependency Injection</span>
+        <span class="skill-tag">SOLID Principles</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-icon">📨</div>
+      <h3>Messaging & Realtime</h3>
+      <div class="skill-tags">
+        <span class="skill-tag">Kafka</span>
+        <span class="skill-tag">RabbitMQ</span>
+        <span class="skill-tag">SignalR</span>
+        <span class="skill-tag">WebSockets</span>
+        <span class="skill-tag">Event-driven Arch.</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-icon">☁</div>
+      <h3>DevOps & Cloud</h3>
+      <div class="skill-tags">
+        <span class="skill-tag">Docker</span>
+        <span class="skill-tag">Docker Compose</span>
+        <span class="skill-tag">Git / GitHub</span>
+        <span class="skill-tag">Azure DevOps*</span>
+        <span class="skill-tag">CI/CD Pipelines*</span>
+        <span class="skill-tag">Kubernetes*</span>
+      </div>
+      <p style="font-size:.72rem;color:var(--muted);margin-top:.6rem">* actively learning</p>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-header reveal">
+    <div class="section-tag">Experience</div>
+    <h2 class="section-title">3 years of building<br/>real software</h2>
+  </div>
+  <div class="timeline">
+    <div class="exp-item reveal">
+      <div class="exp-card">
+        <div class="exp-header">
+          <div class="exp-role">Software Engineer</div>
+          <div class="exp-period">Sep 2024 – Present</div>
+        </div>
+        <div class="exp-company">Access Meditech Private Limited · Hyderabad, India</div>
+        <ul class="exp-bullets">
+          <li>Develop and maintain full-stack healthcare web applications using ASP.NET Core (C#) and Angular, supporting clinical workflows for medical teams</li>
+          <li>Design RESTful APIs integrated with SQL Server via Entity Framework Core for data-driven healthcare modules</li>
+          <li>Implement RBAC, JWT-secured endpoints, and global exception handling middleware across services</li>
+          <li>Apply Clean Architecture across API, Application, Domain, and Infrastructure layers</li>
+          <li>Collaborate in Agile sprints — PR reviews, sprint planning, and iterative delivery</li>
+        </ul>
+      </div>
+    </div>
+    <div class="exp-item reveal">
+      <div class="exp-card">
+        <div class="exp-header">
+          <div class="exp-role">Software Developer</div>
+          <div class="exp-period">Nov 2023 – Sep 2024</div>
+        </div>
+        <div class="exp-company">Pena4 · Hyderabad, India</div>
+        <ul class="exp-bullets">
+          <li>Built enterprise web applications using ASP.NET MVC/Core and C#, delivering features across the full request lifecycle</li>
+          <li>Developed responsive UI components using React.js, Bootstrap, JavaScript, HTML5, and CSS3</li>
+          <li>Managed relational data models and EF Core migrations; wrote optimized queries for reporting modules</li>
+          <li>Integrated third-party REST APIs with robust error handling and structured logging</li>
+        </ul>
+      </div>
+    </div>
+    <div class="exp-item reveal">
+      <div class="exp-card">
+        <div class="exp-header">
+          <div class="exp-role">Full Stack Developer Intern</div>
+          <div class="exp-period">Jun 2023 – Oct 2023</div>
+        </div>
+        <div class="exp-company">BridgeLabz · Remote</div>
+        <ul class="exp-bullets">
+          <li>Completed intensive 5-month .NET and React training, building full-stack applications end-to-end</li>
+          <li>Developed projects using ASP.NET Core, React.js, and Azure for cloud hosting and deployment</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECT -->
+<section id="project">
+  <div class="section-header reveal">
+    <div class="section-tag">Featured Project</div>
+    <h2 class="section-title">SwiftBite — Built like<br/>Swiggy, from scratch</h2>
+    <p class="section-desc">A production-grade food delivery platform demonstrating real enterprise engineering at scale.</p>
+  </div>
+  <div class="project-hero reveal">
+    <div class="project-banner">
+      <h2>SwiftBite</h2>
+      <p>An enterprise food delivery system — 6 independent microservices, centralized auth, event-driven messaging, real-time tracking, and a full Angular frontend. Inspired by Swiggy & Zomato.</p>
+      <div class="project-status-row">
+        <span class="status-pill status-done">✓ Auth Service</span>
+        <span class="status-pill status-done">✓ API Gateway</span>
+
+        <span class="status-pill status-done">✓ Angular Frontend</span>
+        <span class="status-pill status-done">✓ Order Service</span>
+        <span class="status-pill status-done">✓ Restaurant Service</span>
+        <span class="status-pill status-done">✓ Docker Compose</span>
+        <span class="status-pill status-wip">⟳ Delivery Service</span>
+        <span class="status-pill status-wip">⟳ Azure DevOps CI/CD</span>
+      </div>
+    </div>
+    <div class="project-body">
+      <div class="project-section">
+        <h3>Architecture Layers</h3>
+        <div class="arch-layers">
+          <div class="arch-layer"><span class="dot dot-gray"></span>Client — Angular SPA</div>
+          <div class="arch-layer"><span class="dot dot-gray"></span>CDN — Cloudflare</div>
+          <div class="arch-layer"><span class="dot dot-gray"></span>Load Balancer — NGINX</div>
+          <div class="arch-layer"><span class="dot dot-blue"></span>API Gateway — YARP / Ocelot</div>
+          <div class="arch-layer"><span class="dot dot-purple"></span>Auth Server — JWT + OAuth 2.0</div>
+          <div class="arch-layer"><span class="dot dot-blue"></span>Microservices — 6 services</div>
+          <div class="arch-layer"><span class="dot dot-amber"></span>Message Queue — Kafka</div>
+          <div class="arch-layer"><span class="dot dot-green"></span>Redis Cache + SQL Server DBs</div>
+          <div class="arch-layer"><span class="dot dot-gray"></span>Monitoring — Prometheus + Grafana</div>
+          <div class="arch-layer"><span class="dot dot-gray"></span>Containers — Docker + Kubernetes</div>
+        </div>
+      </div>
+      <div class="project-section">
+        <h3>Tech Stack</h3>
+        <div class="tech-grid" style="margin-bottom:1.2rem">
+          <span class="skill-tag">C#</span><span class="skill-tag">ASP.NET Core</span>
+          <span class="skill-tag">Angular</span><span class="skill-tag">TypeScript</span>
+          <span class="skill-tag">Entity Framework Core</span>
+          <span class="skill-tag">SQL Server</span><span class="skill-tag">Redis</span>
+          <span class="skill-tag">Kafka / RabbitMQ</span>
+          <span class="skill-tag">SignalR</span><span class="skill-tag">Docker</span>
+          <span class="skill-tag">JWT / OAuth 2.0</span>
+          <span class="skill-tag">Clean Architecture</span>
+          <span class="skill-tag">Azure DevOps</span>
+          <span class="skill-tag">Razorpay</span>
+        </div>
+        <h3 style="margin-bottom:.8rem">Key Engineering Decisions</h3>
+        <ul class="exp-bullets">
+          <li>Each microservice has its own database — true domain isolation</li>
+          <li>Auth service consumed by all services — no duplicated logic</li>
+          <li>Async messaging via Kafka — services don't block on each other</li>
+          <li>SignalR for real-time GPS tracking — WebSocket hub</li>
+          <li>Docker Compose for full local orchestration in one command</li>
+        </ul>
+        <div style="margin-top:1.5rem;display:flex;gap:.75rem;flex-wrap:wrap">
+          <a href="https://github.com/Sreedhar9652002484/SwiftBite_V1" target="_blank" class="btn-primary" style="font-size:.85rem;padding:.6rem 1.2rem">View on GitHub ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-header reveal">
+    <div class="section-tag">Get in Touch</div>
+    <h2 class="section-title">Let's build something<br/>great together</h2>
+    <p class="section-desc">Open to Senior .NET / Full Stack Developer opportunities. Response within 24 hours.</p>
+  </div>
+  <div class="contact-wrap">
+    <div class="contact-info reveal">
+      <h3>Reach out directly</h3>
+      <p>Whether you're a recruiter with an exciting role, a fellow developer who wants to collaborate, or just someone who saw SwiftBite and wants to chat architecture — I'd love to hear from you.</p>
+      <div class="contact-links">
+        <a class="contact-link" href="mailto:nagallisreedharjobs@gmail.com">
+          <div class="contact-link-icon">✉</div>
+          <div>
+            <div>nagallisreedharjobs@gmail.com</div>
+            <span>Email — response within 24h</span>
+          </div>
+        </a>
+        <a class="contact-link" href="https://linkedin.com/in/nagallisreedhar" target="_blank">
+          <div class="contact-link-icon">in</div>
+          <div>
+            <div>linkedin.com/in/nagallisreedhar</div>
+            <span>LinkedIn — 500+ followers</span>
+          </div>
+        </a>
+        <a class="contact-link" href="https://github.com/Sreedhar9652002484" target="_blank">
+          <div class="contact-link-icon">⌥</div>
+          <div>
+            <div>github.com/Sreedhar9652002484</div>
+            <span>GitHub — SwiftBite & more</span>
+          </div>
+        </a>
+        <a class="contact-link" href="tel:+919652002484">
+          <div class="contact-link-icon">☎</div>
+          <div>
+            <div>+91 96520 02484</div>
+            <span>Phone — Hyderabad, India</span>
+          </div>
+        </a>
+      </div>
+    </div>
+    <div class="contact-form reveal">
+      <form id="contactForm" onsubmit="handleSubmit(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fname">First Name</label>
+            <input type="text" id="fname" name="fname" placeholder="Rahul" required/>
+          </div>
+          <div class="form-group">
+            <label for="lname">Last Name</label>
+            <input type="text" id="lname" name="lname" placeholder="Sharma"/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" name="email" placeholder="rahul@company.com" required/>
+        </div>
+        <div class="form-group">
+          <label for="subject">Subject</label>
+          <select id="subject" name="subject">
+            <option value="">Select a topic...</option>
+            <option value="job">Job Opportunity / Recruitment</option>
+            <option value="collab">Project Collaboration</option>
+            <option value="swiftbite">SwiftBite Discussion</option>
+            <option value="other">Something else</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="company">Company / Organization</label>
+          <input type="text" id="company" name="company" placeholder="Your company (optional)"/>
+        </div>
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" placeholder="Tell me about the opportunity or what you'd like to discuss..." required></textarea>
+        </div>
+        <button type="submit" class="form-submit">Send Message →</button>
+        <p class="form-note">Your message goes directly to nagallisreedharjobs@gmail.com</p>
+      </form>
+      <div class="form-success" id="formSuccess">
+        ✓ Message sent! I'll reply within 24 hours. Looking forward to connecting.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">NS<span>.</span> Nagalli Sreedhar</div>
+  <p>.NET Full Stack Developer · Hyderabad, India · Open to opportunities</p>
+  <div class="footer-links">
+    <a href="https://linkedin.com/in/nagallisreedhar" target="_blank">LinkedIn</a>
+    <a href="https://github.com/Sreedhar9652002484" target="_blank">GitHub</a>
+    <a href="mailto:nagallisreedharjobs@gmail.com">Email</a>
+  </div>
+</footer>
+
+<script>
+// Navbar scroll
+window.addEventListener('scroll',()=>{
+  document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>20)
+});
+
+// Reveal on scroll
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible')}})
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+// Mobile menu
+function toggleMenu(){document.getElementById('mobileMenu').classList.toggle('open')}
+function closeMenu(){document.getElementById('mobileMenu').classList.remove('open')}
+document.addEventListener('click',e=>{
+  const menu=document.getElementById('mobileMenu');
+  if(!e.target.closest('#mobileMenu')&&!e.target.closest('.hamburger')&&menu.classList.contains('open'))closeMenu();
+});
+
+// Contact form — opens mailto as fallback (works on static hosting)
+function handleSubmit(e){
+  e.preventDefault();
+  const f=e.target;
+  const fname=f.fname.value;
+  const lname=f.lname.value;
+  const email=f.email.value;
+  const subject=f.subject.value||'Portfolio enquiry';
+  const company=f.company.value;
+  const message=f.message.value;
+  const body=`Name: ${fname} ${lname}\nEmail: ${email}\nCompany: ${company}\nSubject: ${subject}\n\nMessage:\n${message}`;
+  const mailto=`mailto:nagallisreedharjobs@gmail.com?subject=${encodeURIComponent('Portfolio Enquiry — '+subject)}&body=${encodeURIComponent(body)}`;
+  window.location.href=mailto;
+  f.style.display='none';
+  document.getElementById('formSuccess').style.display='block';
+}
+</script>
+</body>
+</html>
